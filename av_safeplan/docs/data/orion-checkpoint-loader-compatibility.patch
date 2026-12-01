@@ -1,0 +1,20 @@
+diff --git a/mmcv/utils/checkpoint.py b/mmcv/utils/checkpoint.py
+index 06a4ce8..91566cf 100644
+--- a/mmcv/utils/checkpoint.py
++++ b/mmcv/utils/checkpoint.py
+@@ -441,5 +441,13 @@ def load_from_local(
+     filename = osp.expanduser(filename)
+     if not osp.isfile(filename):
+         raise FileNotFoundError(f'{filename} can not be found.')
+-    checkpoint = torch.load(filename, map_location=map_location)
++    import mmap
++    # Shared file-backed mapping avoids private anonymous-memory commitment.
++    # State tensors are sources only; native load_state_dict copies into model.
++    original_mmap_options = torch.serialization.get_default_mmap_options()
++    try:
++        torch.serialization.set_default_mmap_options(mmap.MAP_SHARED)
++        checkpoint = torch.load(filename, map_location=map_location, mmap=True)
++    finally:
++        torch.serialization.set_default_mmap_options(original_mmap_options)
+     return checkpoint
+\ No newline at end of file

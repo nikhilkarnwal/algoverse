@@ -1,0 +1,23 @@
+{
+  "scope": "Saved ORION evaluator records on current EC2; not SimLingo",
+  "snapshot_unix": 1796106795.2060921,
+  "all_records": {
+    "records": 74,
+    "collision_bearing_records": 28,
+    "collisions_vehicle": 30,
+    "collisions_layout": 3,
+    "collisions_pedestrian": 0
+  },
+  "completed_records": {
+    "records": 30,
+    "collision_bearing_records": 23,
+    "collisions_vehicle": 26,
+    "collisions_layout": 1,
+    "collisions_pedestrian": 0
+  },
+  "verified_extracted_anchors": 6,
+  "verified_extracted_incidents": 1,
+  "approved_orion_positive_labels": 0,
+  "nominal_2hz_3s_all_event_anchor_upper_estimate": 198,
+  "caveat": "198 is 33 evaluator events times 6 anchors, before timing/overlap/availability/review checks; not extracted or independent samples"
+}

@@ -228,3 +228,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ORION runtime/media stay external; commit only code, design and small reports.
+av_safeplan/**/__pycache__/
+av_safeplan/**/*.mp4
+av_safeplan/**/*.avi
+av_safeplan/**/*.pth
+av_safeplan/**/*.ckpt
+av_safeplan/**/*.safetensors
+av_safeplan/**/*.tar.gz
+av_safeplan/**/*.zip
+av_safeplan/**/native-recordings/
+av_safeplan/**/audit/

@@ -1,3 +1,5 @@
+# Historical SimLingo/BehaviorAgent configuration; retained for existing tools.
+# Current ORION experiment provenance is in orion_stack.yaml and per-stage manifests.
 project: av_safeplan
 
 carla:

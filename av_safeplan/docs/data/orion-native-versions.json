@@ -1,0 +1,11 @@
+{
+  "docker_image": "sha256:47f5121ae57fae47e8e8edbf1efcbd7c44ae3ac7f3e5bb86cddafccbcee5b4b7",
+  "Orion": "657f3cf09b745d3972affb84d68f7e376140b221",
+  "Bench2Drive": "2645714eb1f3a100217928dd113093cae0779f36",
+  "source_hashes": {
+    "Orion/team_code/orion_b2d_agent.py": "190c42bf86ebd69812ea5e9dda2e8daa7443ede3584367cfa82472df5a4baf30",
+    "Orion/adzoo/orion/configs/orion_stage3_agent.py": "5d106c4669620efbe6d48d9ab304f9e117646f9910aff673dbe7092525b745fb",
+    "Bench2Drive/leaderboard/leaderboard/leaderboard_evaluator.py": "40f7404b97cd2570e1d4cee733a232787f366fb7763510286d04c114dceb8bbd",
+    "Bench2Drive/scenario_runner/srunner/scenariomanager/scenarioatomics/atomic_criteria.py": "fc31bd5aef6f4e6eaa3691d221b8ac5dfaa3611ab7716689fd00c0d0002b481f"
+  }
+}

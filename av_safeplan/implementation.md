@@ -1,4 +1,19 @@
-# Implementation Plan
+# Current implementation — frozen ORION
+
+As of 30 November 2026, **ORION is the current driving policy; SimLingo is historical**.
+See [the current README](README.md), [ORION system design](docs/orion_design.md),
+[route inventory](docs/orion_run_inventory.md), and [stack snapshot](config/orion_stack.yaml).
+
+- Implemented and run: separate ORION FP16 runtime on CARLA0.9.15/L4, six-camera inference/video, native predicted trajectories/controllers and passive actor/collision audit.
+- Implemented: versioned original-route selection, seed1, unique per-attempt outputs, two-retry budget followed by continuation, and read-only10minute monitoring. The current19-route continuation includes four baseline IDs then fifteen obstacle/bicycle IDs;4683 already had its original attempt.
+- Current evidence:74 finalized ORION evaluator records,33 collision events across28 records; six native pre-impact anchors extracted from one incident, zero approved ORION labels. Counts include historical and partial attempts; see README for denominators/caveats.
+- Pending: completing the continuation, reviewing scenario activation/visibility/ownership, incident grouping, additional extraction, label review and a six-camera ORION-to-SafePlan adapter.
+- Not performed: ORION training/fine-tuning, SafePlan active intervention, or a clean held-out benchmark comparison. Existing SimLingo/BehaviorAgent modules and data converters are foundation/history, not an already integrated ORION supervisor.
+
+## Historical implementation plan and evidence
+
+The sections below preserve the earlier SimLingo milestones and original acceptance gates. They are not the current runtime setup or proof that all current ORION tasks are complete.
+
 
 ## Week 1 — Environment, Policy Interfaces, Scenarios, and Labels
 

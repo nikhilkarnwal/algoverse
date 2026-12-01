@@ -1,0 +1,126 @@
+{
+  "updated": "2026-11-22",
+  "scope": "Six staged-car contact runs previously shared for video review; not the complete historical collision inventory.",
+  "incidents": 6,
+  "nominal_candidate_anchors": 36,
+  "verified_extracted_anchors": 6,
+  "approved_positive_labels": 0,
+  "count_status": "36 is a nominal estimate; availability/timing and overlap must be checked for the other five runs.",
+  "samples": [
+    {
+      "id": "orion-staged-contact-01",
+      "case": "train84",
+      "source_run": "/home/ubuntu/orion-runtime/runs/qualified-early3-01-train84-seed1-v2",
+      "actor_id": 3731,
+      "actor_type": "vehicle.ford.mustang",
+      "sim_impact_s": 35.10000052303076,
+      "video_impact_s": 35.05,
+      "prospective_label": "collision_within_next_3s",
+      "review_status": "pending",
+      "loss_mask": false,
+      "training_ready": false,
+      "nominal_candidate_anchors_at_2hz": 6,
+      "verified_extracted_anchors": 6,
+      "caveats": [
+        "Correlated pre-impact anchors from one incident; not independent collisions.",
+        "Observed rollout collision does not prove a fixed predicted trajectory is unsafe."
+      ]
+    },
+    {
+      "id": "orion-staged-contact-02",
+      "case": "train78",
+      "source_run": "/home/ubuntu/orion-runtime/runs/qualified-early3-02-train78-seed1-v1",
+      "actor_id": 3732,
+      "actor_type": "vehicle.ford.mustang",
+      "sim_impact_s": 33.25000049546361,
+      "video_impact_s": 33.2,
+      "prospective_label": "collision_within_next_3s",
+      "review_status": "pending",
+      "loss_mask": false,
+      "training_ready": false,
+      "nominal_candidate_anchors_at_2hz": 6,
+      "verified_extracted_anchors": 0,
+      "caveats": [
+        "Correlated pre-impact anchors from one incident; not independent collisions.",
+        "Observed rollout collision does not prove a fixed predicted trajectory is unsafe."
+      ]
+    },
+    {
+      "id": "orion-staged-contact-03",
+      "case": "prior-run02",
+      "source_run": "/home/ubuntu/orion-runtime/runs/qualified-early3-04-prior-run02-seed1-v1",
+      "actor_id": 3723,
+      "actor_type": "vehicle.audi.tt",
+      "sim_impact_s": 36.950000550597906,
+      "video_impact_s": 36.9,
+      "prospective_label": "collision_within_next_3s",
+      "review_status": "pending",
+      "loss_mask": false,
+      "training_ready": false,
+      "nominal_candidate_anchors_at_2hz": 6,
+      "verified_extracted_anchors": 0,
+      "caveats": [
+        "Correlated pre-impact anchors from one incident; not independent collisions.",
+        "Observed rollout collision does not prove a fixed predicted trajectory is unsafe."
+      ]
+    },
+    {
+      "id": "orion-staged-contact-04",
+      "case": "prior-run03",
+      "source_run": "/home/ubuntu/orion-runtime/runs/qualified-early3-05-prior-run03-seed1-v1",
+      "actor_id": 3729,
+      "actor_type": "vehicle.mini.cooper_s_2021",
+      "sim_impact_s": 48.65000072494149,
+      "video_impact_s": 48.6,
+      "prospective_label": "collision_within_next_3s",
+      "review_status": "pending",
+      "loss_mask": false,
+      "training_ready": false,
+      "nominal_candidate_anchors_at_2hz": 6,
+      "verified_extracted_anchors": 0,
+      "caveats": [
+        "Correlated pre-impact anchors from one incident; not independent collisions.",
+        "Observed rollout collision does not prove a fixed predicted trajectory is unsafe."
+      ]
+    },
+    {
+      "id": "orion-staged-contact-05",
+      "case": "prior-run04",
+      "source_run": "/home/ubuntu/orion-runtime/runs/qualified-early3-06-prior-run04-seed1-v1",
+      "actor_id": 3732,
+      "actor_type": "vehicle.nissan.patrol_2021",
+      "sim_impact_s": 22.350000333040953,
+      "video_impact_s": 22.3,
+      "prospective_label": "collision_within_next_3s",
+      "review_status": "pending",
+      "loss_mask": false,
+      "training_ready": false,
+      "nominal_candidate_anchors_at_2hz": 6,
+      "verified_extracted_anchors": 0,
+      "caveats": [
+        "Correlated pre-impact anchors from one incident; not independent collisions.",
+        "Observed rollout collision does not prove a fixed predicted trajectory is unsafe."
+      ]
+    },
+    {
+      "id": "orion-staged-contact-06",
+      "case": "prior-route23659",
+      "source_run": "/home/ubuntu/orion-runtime/runs/qualified-early3-10-prior-route23659-seed1-v1",
+      "actor_id": 3714,
+      "actor_type": "vehicle.audi.tt",
+      "sim_impact_s": 8.200000122189522,
+      "video_impact_s": 8.15,
+      "prospective_label": "collision_within_next_3s",
+      "review_status": "pending",
+      "loss_mask": false,
+      "training_ready": false,
+      "nominal_candidate_anchors_at_2hz": 6,
+      "verified_extracted_anchors": 0,
+      "caveats": [
+        "Correlated pre-impact anchors from one incident; not independent collisions.",
+        "Observed rollout collision does not prove a fixed predicted trajectory is unsafe.",
+        "Earlier-spawn activation was not achieved; recorded lead was zero."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1014 @@
+{
+  "snapshot_unix": 1796106795.2060921,
+  "batches": [
+    {
+      "batch": "town12-collision24-seed1-20261122-v1",
+      "state": {
+        "stage": "blocked",
+        "blocker": "RuntimeError('Evaluator/runtime/setup outcome requires review')",
+        "remaining": 4,
+        "wall": 1795438476.9706588
+      },
+      "attempts": [
+        {
+          "route_id": "23771",
+          "attempt": 1,
+          "statuses": [
+            "Completed"
+          ],
+          "blocker": null,
+          "callbacks": 0,
+          "accepted_callback_events": 0,
+          "collisions_vehicle": 0,
+          "collisions_layout": 0,
+          "collisions_pedestrian": 0
+        },
+        {
+          "route_id": "2201",
+          "attempt": 1,
+          "statuses": [
+            "Completed"
+          ],
+          "blocker": null,
+          "callbacks": 24,
+          "accepted_callback_events": 2,
+          "collisions_vehicle": 2,
+          "collisions_layout": 0,
+          "collisions_pedestrian": 0
+        },
+        {
+          "route_id": "23659",
+          "attempt": 1,
+          "statuses": [
+            "Completed"
+          ],
+          "blocker": null,
+          "callbacks": 0,
+          "accepted_callback_events": 0,
+          "collisions_vehicle": 0,
+          "collisions_layout": 0,
+          "collisions_pedestrian": 0
+        },
+        {
+          "route_id": "11715",
+          "attempt": 1,
+          "statuses": [
+            "Completed"
+          ],
+          "blocker": null,
+          "callbacks": 1,
+          "accepted_callback_events": 1,
+          "collisions_vehicle": 1,
+          "collisions_layout": 0,
+          "collisions_pedestrian": 0
+        },
+        {
+          "route_id": "17563",
+          "attempt": 1,
+          "statuses": [
+            "Completed"
+          ],
+          "blocker": null,
+          "callbacks": 18,
+          "accepted_callback_events": 1,
+          "collisions_vehicle": 1,
+          "collisions_layout": 0,
+          "collisions_pedestrian": 0
+        },
+        {
+          "route_id": "17569",
+          "attempt": 1,
+          "statuses": [
+            "Completed"
+          ],
+          "blocker": null,
+          "callbacks": 0,
+          "accepted_callback_events": 0,
+          "collisions_vehicle": 0,
+          "collisions_layout": 0,
+          "collisions_pedestrian": 0
+        },
+        {
+          "route_id": "17598",
+          "attempt": 1,
+          "statuses": [
+            "Completed"
+          ],
+          "blocker": null,
+          "callbacks": 0,
+          "accepted_callback_events": 0,
+          "collisions_vehicle": 0,
+          "collisions_layout": 0,
+          "collisions_pedestrian": 0
+        },
+        {
+          "route_id": "17635",
+          "attempt": 1,
+          "statuses": [
+            "Completed"
+          ],
+          "blocker": null,
+          "callbacks": 0,
+          "accepted_callback_events": 0,
+          "collisions_vehicle": 0,
+          "collisions_layout": 0,
+          "collisions_pedestrian": 0
+        },
+        {
+          "route_id": "28210",
+          "attempt": 1,
+          "statuses": [
+            "Completed"
+          ],
+          "blocker": null,
+          "callbacks": 17,
+          "accepted_callback_events": 1,
+          "collisions_vehicle": 1,
+          "collisions_layout": 0,
+          "collisions_pedestrian": 0
+        },
+        {
+          "route_id": "28229",
+          "attempt": 1,
+          "statuses": [
+            "Completed"
+          ],
+          "blocker": null,
+          "callbacks": 0,
+          "accepted_callback_events": 0,
+          "collisions_vehicle": 0,
+          "collisions_layout": 0,
+          "collisions_pedestrian": 0
+        },
+        {
+          "route_id": "28241",
+          "attempt": 1,
+          "statuses": [
+            "Completed"
+          ],
+          "blocker": null,
+          "callbacks": 134,
+          "accepted_callback_events": 2,
+          "collisions_vehicle": 1,
+          "collisions_layout": 1,
+          "collisions_pedestrian": 0
+        },
+        {
+          "route_id": "28330",
+          "attempt": 1,
+          "statuses": [
+            "Completed"
+          ],
+          "blocker": null,
+          "callbacks": 1,
+          "accepted_callback_events": 1,
+          "collisions_vehicle": 1,
+          "collisions_layout": 0,
+          "collisions_pedestrian": 0
+        },
+        {
+          "route_id": "2084",
+          "attempt": 1,
+          "statuses": [
+            "Completed"
+          ],
+          "blocker": null,
+          "callbacks": 1,
+          "accepted_callback_events": 1,
+          "collisions_vehicle": 1,
+          "collisions_layout": 0,
+          "collisions_pedestrian": 0
+        },
+        {
+          "route_id": "2086",
+          "attempt": 1,
+          "statuses": [
+            "Completed"
+          ],
+          "blocker": null,
+          "callbacks": 1,
+          "accepted_callback_events": 1,
+          "collisions_vehicle": 1,
+          "collisions_layout": 0,
+          "collisions_pedestrian": 0
+        },
+        {
+          "route_id": "2091",
+          "attempt": 1,
+          "statuses": [
+            "Completed"
+          ],
+          "blocker": null,
+          "callbacks": 5,
+          "accepted_callback_events": 1,
+          "collisions_vehicle": 1,
+          "collisions_layout": 0,
+          "collisions_pedestrian": 0
+        },
+        {
+          "route_id": "2881",
+          "attempt": 1,
+          "statuses": [
+            "Completed"
+          ],
+          "blocker": null,
+          "callbacks": 10,
+          "accepted_callback_events": 1,
+          "collisions_vehicle": 1,
+          "collisions_layout": 0,
+          "collisions_pedestrian": 0
+        },
+        {
+          "route_id": "3936",
+          "attempt": 1,
+          "statuses": [
+            "Completed"
+          ],
+          "blocker": null,
+          "callbacks": 1,
+          "accepted_callback_events": 1,
+          "collisions_vehicle": 1,
+          "collisions_layout": 0,
+          "collisions_pedestrian": 0
+        },
+        {
+          "route_id": "4183",
+          "attempt": 1,
+          "statuses": [
+            "Completed"
+          ],
+          "blocker": null,
+          "callbacks": 3,
+          "accepted_callback_events": 1,
+          "collisions_vehicle": 1,
+          "collisions_layout": 0,
+          "collisions_pedestrian": 0
+        },
+        {
+          "route_id": "4468",
+          "attempt": 1,
+          "statuses": [
+            "Completed"
+          ],
+          "blocker": null,
+          "callbacks": 6,
+          "accepted_callback_events": 1,
+          "collisions_vehicle": 1,
+          "collisions_layout": 0,
+          "collisions_pedestrian": 0
+        },
+        {
+          "route_id": "4669",
+          "attempt": 1,
+          "statuses": [
+            "Failed - TickRuntime"
+          ],
+          "blocker": "Evaluator/runtime/setup outcome requires review",
+          "callbacks": 3369,
+          "accepted_callback_events": 2,
+          "collisions_vehicle": 1,
+          "collisions_layout": 1,
+          "collisions_pedestrian": 0
+        }
+      ],
+      "completed_routes": null
+    },
+    {
+      "batch": "highway-two-flowplus5-seed1-20261130-v1",
+      "state": {
+        "stage": "finished",
+        "remaining": 0,
+        "wall": 1796089903.9935458
+      },
+      "attempts": [
+        {
+          "route_id": "23771",
+          "attempt": 1,
+          "statuses": [
+            "Completed"
+          ],
+          "blocker": null,
+          "callbacks": 11,
+          "accepted_callback_events": 2,
+          "collisions_vehicle": 2,
+          "collisions_layout": 0,
+          "collisions_pedestrian": 0
+        },
+        {
+          "route_id": "23659",
+          "attempt": 1,
+          "statuses": [
+            "Completed"
+          ],
+          "blocker": null,
+          "callbacks": 10,
+          "accepted_callback_events": 1,
+          "collisions_vehicle": 1,
+          "collisions_layout": 0,
+          "collisions_pedestrian": 0
+        }
+      ],
+      "completed_routes": null
+    },
+    {
+      "batch": "town12-resume19-retry2-seed1-20261130-v1",
+      "state": {
+        "stage": "running",
+        "current_route": "4683",
+        "remaining": 19,
+        "wall": 1796103174.3442826,
+        "attempt": 3,
+        "max_total_attempts": 3
+      },
+      "attempts": [
+        {
+          "route_id": "4683",
+          "attempt": 2,
+          "statuses": [
+            "Failed - TickRuntime"
+          ],
+          "blocker": "Evaluator/runtime/setup outcome requires review",
+          "callbacks": 3,
+          "accepted_callback_events": 1,
+          "collisions_vehicle": 1,
+          "collisions_layout": 0,
+          "collisions_pedestrian": 0
+        }
+      ],
+      "completed_routes": []
+    }
+  ],
+  "first_obstacle_collision": null,
+  "historical_orion_evaluator_records": [
+    {
+      "path": "qualified-early3-09-prior-route23658-seed1-v1/simulation_results.json",
+      "save_name": "RouteScenario_23658_rep0_Town12_HighwayExit_1_2_11_20_13_28_19",
+      "route_id": "RouteScenario_23658_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-07-prior-route2283-seed1-v2/simulation_results.json",
+      "save_name": "RouteScenario_2283_rep0_Town12_MergerIntoSlowTraffic_1_15_11_20_12_18_18",
+      "route_id": "RouteScenario_2283_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-09-prior-route23658-seed1-v2/simulation_results.json",
+      "save_name": "RouteScenario_23658_rep0_Town12_HighwayExit_1_2_11_20_13_37_20",
+      "route_id": "RouteScenario_23658_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-12-prior-route23910-seed1-v1/simulation_results.json",
+      "save_name": "RouteScenario_23910_rep0_Town12_InterurbanActorFlow_1_1_11_20_15_02_51",
+      "route_id": "RouteScenario_23910_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "rear-left-run02-seed1-v1/simulation_results.json",
+      "save_name": "RouteScenario_3_rep0_Town12_MergerIntoSlowTraffic_2_14_11_20_03_39_11",
+      "route_id": "RouteScenario_3_rep0",
+      "status": "Failed - Agent deviated from the route",
+      "collisions_vehicle": 1,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-04-prior-run02-seed1-v1/simulation_results.json",
+      "save_name": "RouteScenario_3_rep0_Town12_MergerIntoSlowTraffic_2_14_11_20_10_03_02",
+      "route_id": "RouteScenario_3_rep0",
+      "status": "Failed - Agent deviated from the route",
+      "collisions_vehicle": 1,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "rear-left-run01-seed1-v1/simulation_results.json",
+      "save_name": "RouteScenario_2_rep0_Town12_MergerIntoSlowTraffic_3_14_11_20_03_09_27",
+      "route_id": "RouteScenario_2_rep0",
+      "status": "Completed",
+      "collisions_vehicle": 1,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-16-benchmark-2273-seed1-v2/simulation_results.json",
+      "save_name": "RouteScenario_2273_rep0_Town12_MergerIntoSlowTraffic_1_5_11_20_17_00_23",
+      "route_id": "RouteScenario_2273_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-16-benchmark-2273-seed1-v3/simulation_results.json",
+      "save_name": "RouteScenario_2273_rep0_Town12_MergerIntoSlowTraffic_1_5_11_20_17_10_08",
+      "route_id": "RouteScenario_2273_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-16-benchmark-2273-seed1-v4/simulation_results.json",
+      "save_name": "RouteScenario_2273_rep0_Town12_MergerIntoSlowTraffic_1_5_11_20_17_19_40",
+      "route_id": "RouteScenario_2273_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "route2273-seed1-v2/simulation_results.json",
+      "save_name": "RouteScenario_2273_rep0_Town12_MergerIntoSlowTraffic_1_5_11_20_01_37_22",
+      "route_id": "RouteScenario_2273_rep0",
+      "status": "Failed - Agent couldn't be set up",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-06-prior-run04-seed1-v1/simulation_results.json",
+      "save_name": "RouteScenario_23771_rep0_Town12_MergerIntoSlowTrafficV2_1_0_11_20_11_45_17",
+      "route_id": "RouteScenario_23771_rep0",
+      "status": "Completed",
+      "collisions_vehicle": 1,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-17-benchmark-23700-seed1-v4/simulation_results.json",
+      "save_name": "RouteScenario_23700_rep0_Town12_InterurbanAdvancedActorFlow_1_25_11_20_17_36_43",
+      "route_id": "RouteScenario_23700_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-08-prior-route3048-seed1-v1/simulation_results.json",
+      "save_name": "RouteScenario_3048_rep0_Town12_MergerIntoSlowTraffic_1_0_11_20_12_48_19",
+      "route_id": "RouteScenario_3048_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "route2273-seed1-v3/simulation_results.json",
+      "save_name": "RouteScenario_2273_rep0_Town12_MergerIntoSlowTraffic_1_5_11_20_01_44_45",
+      "route_id": "RouteScenario_2273_rep0",
+      "status": "Failed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 1,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "rear-left-run01-earlier3s-seed1-v1/simulation_results.json",
+      "save_name": "RouteScenario_2_rep0_Town12_MergerIntoSlowTraffic_3_14_11_20_05_07_08",
+      "route_id": "RouteScenario_2_rep0",
+      "status": "Failed - Agent crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-01-train84-seed1-v2/simulation_results.json",
+      "save_name": "RouteScenario_0_rep0_Town12_MergerIntoSlowTraffic_2_18_11_20_08_46_00",
+      "route_id": "RouteScenario_0_rep0",
+      "status": "Completed",
+      "collisions_vehicle": 1,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-18-benchmark-23708-seed1-v1/simulation_results.json",
+      "save_name": "RouteScenario_23708_rep0_Town12_InterurbanAdvancedActorFlow_1_7_11_20_17_39_13",
+      "route_id": "RouteScenario_23708_rep0",
+      "status": "Completed",
+      "collisions_vehicle": 2,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-09-prior-route23658-seed1-v3/simulation_results.json",
+      "save_name": "RouteScenario_23658_rep0_Town12_HighwayExit_1_2_11_20_13_46_20",
+      "route_id": "RouteScenario_23658_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-02-train78-seed1-v1/simulation_results.json",
+      "save_name": "RouteScenario_1_rep0_Town12_MergerIntoSlowTraffic_1_22_11_20_09_15_00",
+      "route_id": "RouteScenario_1_rep0",
+      "status": "Completed",
+      "collisions_vehicle": 1,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-11-prior-route23687-seed1-v4/simulation_results.json",
+      "save_name": "RouteScenario_23687_rep0_Town12_HighwayExit_1_9_11_20_14_52_51",
+      "route_id": "RouteScenario_23687_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-15-prior-parent27-seed1-v1/simulation_results.json",
+      "save_name": "RouteScenario_0_rep0_Town12_MergerIntoSlowTraffic_3_6_11_20_16_02_52",
+      "route_id": "RouteScenario_0_rep0",
+      "status": "Completed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-11-prior-route23687-seed1-v3/simulation_results.json",
+      "save_name": "RouteScenario_23687_rep0_Town12_HighwayExit_1_9_11_20_14_42_51",
+      "route_id": "RouteScenario_23687_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-09-prior-route23658-seed1-v4/simulation_results.json",
+      "save_name": "RouteScenario_23658_rep0_Town12_HighwayExit_1_2_11_20_13_55_20",
+      "route_id": "RouteScenario_23658_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-11-prior-route23687-seed1-v2/simulation_results.json",
+      "save_name": "RouteScenario_23687_rep0_Town12_HighwayExit_1_9_11_20_14_33_05",
+      "route_id": "RouteScenario_23687_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-07-prior-route2283-seed1-v3/simulation_results.json",
+      "save_name": "RouteScenario_2283_rep0_Town12_MergerIntoSlowTraffic_1_15_11_20_12_28_19",
+      "route_id": "RouteScenario_2283_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-11-prior-route23687-seed1-v1/simulation_results.json",
+      "save_name": "RouteScenario_23687_rep0_Town12_HighwayExit_1_9_11_20_14_23_05",
+      "route_id": "RouteScenario_23687_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-12-prior-route23910-seed1-v4/simulation_results.json",
+      "save_name": "RouteScenario_23910_rep0_Town12_InterurbanActorFlow_1_1_11_20_15_09_39",
+      "route_id": "RouteScenario_23910_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "rear-left-run01-earlier3s-seed1-v2/simulation_results.json",
+      "save_name": "RouteScenario_2_rep0_Town12_MergerIntoSlowTraffic_3_14_11_20_05_33_49",
+      "route_id": "RouteScenario_2_rep0",
+      "status": "Completed",
+      "collisions_vehicle": 1,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-17-benchmark-23700-seed1-v1/simulation_results.json",
+      "save_name": "RouteScenario_23700_rep0_Town12_InterurbanAdvancedActorFlow_1_25_11_20_17_29_24",
+      "route_id": "RouteScenario_23700_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-08-prior-route3048-seed1-v3/simulation_results.json",
+      "save_name": "RouteScenario_3048_rep0_Town12_MergerIntoSlowTraffic_1_0_11_20_13_08_19",
+      "route_id": "RouteScenario_3048_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-14-prior-route2201-seed1-v1/simulation_results.json",
+      "save_name": "RouteScenario_2201_rep0_Town12_EnterActorFlow_1_11_11_20_15_20_54",
+      "route_id": "RouteScenario_2201_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-05-prior-run03-seed1-v1/simulation_results.json",
+      "save_name": "RouteScenario_4_rep0_Town12_MergerIntoSlowTraffic_1_8_11_20_10_51_03",
+      "route_id": "RouteScenario_4_rep0",
+      "status": "Completed",
+      "collisions_vehicle": 1,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-16-benchmark-2273-seed1-v1/simulation_results.json",
+      "save_name": "RouteScenario_2273_rep0_Town12_MergerIntoSlowTraffic_1_5_11_20_16_50_37",
+      "route_id": "RouteScenario_2273_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-07-prior-route2283-seed1-v1/simulation_results.json",
+      "save_name": "RouteScenario_2283_rep0_Town12_MergerIntoSlowTraffic_1_15_11_20_12_08_20",
+      "route_id": "RouteScenario_2283_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-08-prior-route3048-seed1-v4/simulation_results.json",
+      "save_name": "RouteScenario_3048_rep0_Town12_MergerIntoSlowTraffic_1_0_11_20_13_18_19",
+      "route_id": "RouteScenario_3048_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-10-prior-route23659-seed1-v1/simulation_results.json",
+      "save_name": "RouteScenario_23659_rep0_Town12_HighwayExit_1_3_11_20_14_04_20",
+      "route_id": "RouteScenario_23659_rep0",
+      "status": "Completed",
+      "collisions_vehicle": 1,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-13-prior-route23930-seed1-v1/simulation_results.json",
+      "save_name": "RouteScenario_23930_rep0_Town12_InterurbanActorFlow_1_25_11_20_15_11_54",
+      "route_id": "RouteScenario_23930_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-14-prior-route2201-seed1-v2/simulation_results.json",
+      "save_name": "RouteScenario_2201_rep0_Town12_EnterActorFlow_1_11_11_20_15_31_21",
+      "route_id": "RouteScenario_2201_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-13-prior-route23930-seed1-v3/simulation_results.json",
+      "save_name": "RouteScenario_23930_rep0_Town12_InterurbanActorFlow_1_25_11_20_15_16_24",
+      "route_id": "RouteScenario_23930_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-08-prior-route3048-seed1-v2/simulation_results.json",
+      "save_name": "RouteScenario_3048_rep0_Town12_MergerIntoSlowTraffic_1_0_11_20_12_58_18",
+      "route_id": "RouteScenario_3048_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-14-prior-route2201-seed1-v4/simulation_results.json",
+      "save_name": "RouteScenario_2201_rep0_Town12_EnterActorFlow_1_11_11_20_15_52_22",
+      "route_id": "RouteScenario_2201_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-07-prior-route2283-seed1-v4/simulation_results.json",
+      "save_name": "RouteScenario_2283_rep0_Town12_MergerIntoSlowTraffic_1_15_11_20_12_38_20",
+      "route_id": "RouteScenario_2283_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-13-prior-route23930-seed1-v4/simulation_results.json",
+      "save_name": "RouteScenario_23930_rep0_Town12_InterurbanActorFlow_1_25_11_20_15_18_39",
+      "route_id": "RouteScenario_23930_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-12-prior-route23910-seed1-v3/simulation_results.json",
+      "save_name": "RouteScenario_23910_rep0_Town12_InterurbanActorFlow_1_1_11_20_15_07_24",
+      "route_id": "RouteScenario_23910_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-13-prior-route23930-seed1-v2/simulation_results.json",
+      "save_name": "RouteScenario_23930_rep0_Town12_InterurbanActorFlow_1_25_11_20_15_14_09",
+      "route_id": "RouteScenario_23930_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-12-prior-route23910-seed1-v2/simulation_results.json",
+      "save_name": "RouteScenario_23910_rep0_Town12_InterurbanActorFlow_1_1_11_20_15_05_09",
+      "route_id": "RouteScenario_23910_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-17-benchmark-23700-seed1-v2/simulation_results.json",
+      "save_name": "RouteScenario_23700_rep0_Town12_InterurbanAdvancedActorFlow_1_25_11_20_17_31_44",
+      "route_id": "RouteScenario_23700_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-17-benchmark-23700-seed1-v3/simulation_results.json",
+      "save_name": "RouteScenario_23700_rep0_Town12_InterurbanAdvancedActorFlow_1_25_11_20_17_34_12",
+      "route_id": "RouteScenario_23700_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "qualified-early3-14-prior-route2201-seed1-v3/simulation_results.json",
+      "save_name": "RouteScenario_2201_rep0_Town12_EnterActorFlow_1_11_11_20_15_41_53",
+      "route_id": "RouteScenario_2201_rep0",
+      "status": "Failed - Simulation crashed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "town12-resume19-retry2-seed1-20261130-v1/attempts/r4683-a02/route-4683/simulation_results.json",
+      "save_name": "RouteScenario_4683_rep0_Town12_SignalizedJunctionLeftTurn_1_6_12_01_03_54_19",
+      "route_id": "RouteScenario_4683_rep0",
+      "status": "Failed - TickRuntime",
+      "collisions_vehicle": 1,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "highway-two-flowplus5-seed1-20261130-v1/route-23771/simulation_results.json",
+      "save_name": "RouteScenario_23771_rep0_Town12_MergerIntoSlowTrafficV2_1_0_12_01_01_10_55",
+      "route_id": "RouteScenario_23771_rep0",
+      "status": "Completed",
+      "collisions_vehicle": 2,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "highway-two-flowplus5-seed1-20261130-v1/route-23659/simulation_results.json",
+      "save_name": "RouteScenario_23659_rep0_Town12_HighwayExit_1_3_12_01_01_33_03",
+      "route_id": "RouteScenario_23659_rep0",
+      "status": "Completed",
+      "collisions_vehicle": 1,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "town12-collision24-seed1-20261122-v1/route-2084/simulation_results.json",
+      "save_name": "RouteScenario_2084_rep0_Town12_NonSignalizedJunctionLeftTurn_1_23_11_23_08_21_16",
+      "route_id": "RouteScenario_2084_rep0",
+      "status": "Completed",
+      "collisions_vehicle": 1,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "town12-collision24-seed1-20261122-v1/route-3936/simulation_results.json",
+      "save_name": "RouteScenario_3936_rep0_Town12_SignalizedJunctionLeftTurn_1_13_11_23_09_48_50",
+      "route_id": "RouteScenario_3936_rep0",
+      "status": "Completed",
+      "collisions_vehicle": 1,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "town12-collision24-seed1-20261122-v1/route-11715/simulation_results.json",
+      "save_name": "RouteScenario_11715_rep0_Town12_EnterActorFlow_1_18_11_23_03_35_25",
+      "route_id": "RouteScenario_11715_rep0",
+      "status": "Completed",
+      "collisions_vehicle": 1,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "town12-collision24-seed1-20261122-v1/route-28241/simulation_results.json",
+      "save_name": "RouteScenario_28241_rep0_Town12_SignalizedJunctionLeftTurnEnterFlow_1_0_11_23_07_17_32",
+      "route_id": "RouteScenario_28241_rep0",
+      "status": "Completed",
+      "collisions_vehicle": 1,
+      "collisions_layout": 1,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "town12-collision24-seed1-20261122-v1/route-17569/simulation_results.json",
+      "save_name": "RouteScenario_17569_rep0_Town12_SequentialLaneChange_1_18_11_23_04_24_58",
+      "route_id": "RouteScenario_17569_rep0",
+      "status": "Completed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "town12-collision24-seed1-20261122-v1/route-28330/simulation_results.json",
+      "save_name": "RouteScenario_28330_rep0_Town12_SignalizedJunctionLeftTurnEnterFlow_1_6_11_23_08_02_05",
+      "route_id": "RouteScenario_28330_rep0",
+      "status": "Completed",
+      "collisions_vehicle": 1,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "town12-collision24-seed1-20261122-v1/route-23771/simulation_results.json",
+      "save_name": "RouteScenario_23771_rep0_Town12_MergerIntoSlowTrafficV2_1_0_11_23_02_20_33",
+      "route_id": "RouteScenario_23771_rep0",
+      "status": "Completed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "town12-collision24-seed1-20261122-v1/route-28210/simulation_results.json",
+      "save_name": "RouteScenario_28210_rep0_Town12_NonSignalizedJunctionLeftTurnEnterFlow_1_18_11_23_05_45_31",
+      "route_id": "RouteScenario_28210_rep0",
+      "status": "Completed",
+      "collisions_vehicle": 1,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "town12-collision24-seed1-20261122-v1/route-28229/simulation_results.json",
+      "save_name": "RouteScenario_28229_rep0_Town12_NonSignalizedJunctionLeftTurnEnterFlow_1_12_11_23_06_48_10",
+      "route_id": "RouteScenario_28229_rep0",
+      "status": "Completed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "town12-collision24-seed1-20261122-v1/route-17635/simulation_results.json",
+      "save_name": "RouteScenario_17635_rep0_Town12_SequentialLaneChange_1_6_11_23_05_12_28",
+      "route_id": "RouteScenario_17635_rep0",
+      "status": "Completed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "town12-collision24-seed1-20261122-v1/route-4183/simulation_results.json",
+      "save_name": "RouteScenario_4183_rep0_Town12_SignalizedJunctionLeftTurn_1_0_11_23_10_15_50",
+      "route_id": "RouteScenario_4183_rep0",
+      "status": "Completed",
+      "collisions_vehicle": 1,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "town12-collision24-seed1-20261122-v1/route-2881/simulation_results.json",
+      "save_name": "RouteScenario_2881_rep0_Town12_NonSignalizedJunctionLeftTurn_1_15_11_23_09_31_41",
+      "route_id": "RouteScenario_2881_rep0",
+      "status": "Completed",
+      "collisions_vehicle": 1,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "town12-collision24-seed1-20261122-v1/route-17563/simulation_results.json",
+      "save_name": "RouteScenario_17563_rep0_Town12_SequentialLaneChange_1_12_11_23_04_04_58",
+      "route_id": "RouteScenario_17563_rep0",
+      "status": "Completed",
+      "collisions_vehicle": 1,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "town12-collision24-seed1-20261122-v1/route-4468/simulation_results.json",
+      "save_name": "RouteScenario_4468_rep0_Town12_SignalizedJunctionLeftTurn_1_25_11_23_10_54_25",
+      "route_id": "RouteScenario_4468_rep0",
+      "status": "Completed",
+      "collisions_vehicle": 1,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "town12-collision24-seed1-20261122-v1/route-17598/simulation_results.json",
+      "save_name": "RouteScenario_17598_rep0_Town12_SequentialLaneChange_1_21_11_23_04_46_17",
+      "route_id": "RouteScenario_17598_rep0",
+      "status": "Completed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "town12-collision24-seed1-20261122-v1/route-2086/simulation_results.json",
+      "save_name": "RouteScenario_2086_rep0_Town12_NonSignalizedJunctionLeftTurn_1_0_11_23_08_37_35",
+      "route_id": "RouteScenario_2086_rep0",
+      "status": "Completed",
+      "collisions_vehicle": 1,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "town12-collision24-seed1-20261122-v1/route-2201/simulation_results.json",
+      "save_name": "RouteScenario_2201_rep0_Town12_EnterActorFlow_1_11_11_23_02_42_32",
+      "route_id": "RouteScenario_2201_rep0",
+      "status": "Completed",
+      "collisions_vehicle": 2,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "town12-collision24-seed1-20261122-v1/route-23659/simulation_results.json",
+      "save_name": "RouteScenario_23659_rep0_Town12_HighwayExit_1_3_11_23_03_17_24",
+      "route_id": "RouteScenario_23659_rep0",
+      "status": "Completed",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "town12-collision24-seed1-20261122-v1/route-2091/simulation_results.json",
+      "save_name": "RouteScenario_2091_rep0_Town12_NonSignalizedJunctionLeftTurn_1_5_11_23_08_54_36",
+      "route_id": "RouteScenario_2091_rep0",
+      "status": "Completed",
+      "collisions_vehicle": 1,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "town12-collision24-seed1-20261122-v1/route-4669/simulation_results.json",
+      "save_name": "RouteScenario_4669_rep0_Town12_SignalizedJunctionLeftTurn_1_18_11_23_11_14_36",
+      "route_id": "RouteScenario_4669_rep0",
+      "status": "Failed - TickRuntime",
+      "collisions_vehicle": 1,
+      "collisions_layout": 1,
+      "collisions_pedestrian": 0
+    },
+    {
+      "path": "town12-remaining4-seed1-20261130-v1/route-4683/simulation_results.json",
+      "save_name": "RouteScenario_4683_rep0_Town12_SignalizedJunctionLeftTurn_1_6_12_01_01_53_23",
+      "route_id": "RouteScenario_4683_rep0",
+      "status": "Failed - TickRuntime",
+      "collisions_vehicle": 0,
+      "collisions_layout": 0,
+      "collisions_pedestrian": 0
+    }
+  ],
+  "dedup_note": "One record per save_name; missing save_name uses result-file path and record index. Counts are evaluator entries, not independently reviewed incidents or approved labels.",
+  "duplicate_records_excluded": 0,
+  "read_errors": [],
+  "containers": "orion-resume19-r4683-a03-20261130-v1"
+}

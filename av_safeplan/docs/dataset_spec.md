@@ -1,3 +1,8 @@
+> **Current model: frozen ORION, not SimLingo.** This document preserves the
+> historical converter/training profile. ORION six-camera input, temporal context,
+> extraction and integration requirements are documented in [orion_design.md](orion_design.md).
+> No ORION training or label approval has been performed.
+
 # Week 2 dataset specification — schema v2 update
 
 Status: specification and converter implemented under the October 26 Week 2

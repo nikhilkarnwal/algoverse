@@ -1,0 +1,35 @@
+{
+  "package": "/home/ubuntu/orion-runtime/extracted/orion-route84-collision3731-native2hz-v1",
+  "archive": "/home/ubuntu/orion-runtime/extracted/orion-route84-collision3731-native2hz-v1.tar.gz",
+  "archive_bytes": 4420454,
+  "archive_sha256": "06216284e26a414cec60b26bd3812b73f599012c0519e7b28b7e2c8805881f83",
+  "sample_count": 6,
+  "independent_incidents": 1,
+  "unique_native_pngs": 48,
+  "current_anchor_views": 36,
+  "past_only_extra_views": 12,
+  "image_resolution": [
+    1600,
+    900
+  ],
+  "anchor_sim_times_s": [
+    32.5500004850328,
+    33.05000049248338,
+    33.55000049993396,
+    34.05000050738454,
+    34.55000051483512,
+    35.0500005222857
+  ],
+  "ttc_s": [
+    2.550000037997961,
+    2.0500000305473804,
+    1.5500000230967999,
+    1.0500000156462193,
+    0.5500000081956387,
+    0.05000000074505806
+  ],
+  "timing_boundary_review_samples": 1,
+  "approved_training_labels": 0,
+  "loss_enabled_samples": 0,
+  "source_and_archive_checksum_checks_passed": true
+}
