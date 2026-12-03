@@ -1,5 +1,14 @@
 # AV SafePlan — current ORION experiments
 
+## TL;DR
+
+AV SafePlan is a research project to detect collision risk early and build a safety
+supervisor for autonomous driving. We currently run **frozen ORION**, a six-camera
+driving model, in **CARLA / Bench2Drive** to collect collision and non-collision
+scenarios, videos and telemetry. These recordings support review and extraction
+of pre-impact samples for future safety-model training and closed-loop evaluation.
+**SafePlan intervention and model training are not active yet.**
+
 **The current driving policy is frozen ORION FP16, not SimLingo.** SimLingo and
 Behavior Agent code/results are retained for historical reproducibility. Their
 older setup instructions are in [the historical runbook](README_legacy_simlingo.md).
