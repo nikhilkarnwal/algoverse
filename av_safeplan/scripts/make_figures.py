@@ -82,7 +82,7 @@ def reliability(rep, out, split):
                     marker=marker, markersize=4, linewidth=2, color=color,
                     label="%s (ECE %.3f)" % (label, d[kind]["ece"]))
         ax.plot([0, 1], [0, 1], color=TEXT2, linestyle="--", linewidth=1)
-        ax.set_title("%s (%s, %d pos / %d)" % (title, split, d["positives"], d["n"]), fontsize=9, color=TEXT)
+        ax.set_title("%s (%s, %d of %d ticks positive)" % (title, split, d["positives"], d["n"]), fontsize=9, color=TEXT)
         ax.set_xlabel("mean predicted probability")
         ax.set_xlim(0, 1)
         ax.set_ylim(0, 1)
