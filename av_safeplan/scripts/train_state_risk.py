@@ -80,7 +80,7 @@ def metrics(y, p):
         "auroc": float(roc_auc_score(y, p)) if both else None,
         "average_precision": float(average_precision_score(y, p)) if both else None,
     })
-    report.pop("reliability")
+    # reliability bins kept for the reliability-diagram figure
     return report
 
 

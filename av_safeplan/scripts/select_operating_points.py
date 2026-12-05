@@ -72,7 +72,7 @@ def main():
         r["name"], r["eligible"] = name, r["progress"] >= floor
         curves.setdefault(cond["group"], []).append(dict(r, condition=cond))
     for group, rows in curves.items():
-        if group == "none":
+        if group.startswith("none"):
             continue
         eligible = [r for r in rows if r["eligible"]]
         if not eligible:

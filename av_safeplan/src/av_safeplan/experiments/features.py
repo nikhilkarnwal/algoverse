@@ -69,8 +69,18 @@ def _ahead_distance(ego_loc, fwd, loc):
     return dx * fwd[0] + dy * fwd[1], abs(-dx * fwd[1] + dy * fwd[0])
 
 
-def compute_features(world: Any, ego: Any, carla_map: Any, lights: Any) -> Dict[str, float]:
-    """Return one row of FEATURE_NAMES for the current tick."""
+def stop_line_index(lights: Any):
+    """Static (light, stop location, road_id, lane_id) list; stop lines never move.
+
+    get_stop_waypoints() is a server RPC, so calling it per light per tick
+    dominated runtime on maps with many signals.
+    """
+    return [(light, wp.transform.location, wp.road_id, wp.lane_id)
+            for light in lights for wp in light.get_stop_waypoints()]
+
+
+def compute_features(world: Any, ego: Any, carla_map: Any, lights: Any, stop_index=None) -> Dict[str, float]:
+    """Return one row of FEATURE_NAMES for the current tick (pass a cached ``stop_index``)."""
     import carla
 
     transform = ego.get_transform()
@@ -105,13 +115,14 @@ def compute_features(world: Any, ego: Any, carla_map: Any, lights: Any) -> Dict[
 
     # Nearest stop line ahead in the ego's lane.
     stop_dist, state, light_present = NO_ACTOR_DISTANCE, None, 0.0
-    for light in lights:
-        for stop_wp in light.get_stop_waypoints():
-            if stop_wp.road_id != ego_wp.road_id or stop_wp.lane_id != ego_wp.lane_id:
-                continue
-            along, lateral = _ahead_distance(ego_loc, fwd, stop_wp.transform.location)
-            if 0.0 < along < stop_dist and lateral < 3.0:
-                stop_dist, state, light_present = along, light.state, 1.0
+    if stop_index is None:
+        stop_index = stop_line_index(lights)
+    for light, stop_loc, road_id, lane_id in stop_index:
+        if road_id != ego_wp.road_id or lane_id != ego_wp.lane_id:
+            continue
+        along, lateral = _ahead_distance(ego_loc, fwd, stop_loc)
+        if 0.0 < along < stop_dist and lateral < 3.0:
+            stop_dist, state, light_present = along, light.state, 1.0
     red = 1.0 if state == carla.TrafficLightState.Red else 0.0
     yellow = 1.0 if state == carla.TrafficLightState.Yellow else 0.0
     green = 1.0 if state == carla.TrafficLightState.Green else 0.0

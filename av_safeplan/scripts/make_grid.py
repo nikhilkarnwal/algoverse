@@ -2,7 +2,7 @@
 """Write the validation sweep grid for evaluate_supervisors.py.
 
 Groups (the unit select_operating_points.py picks one config from):
-  none                   no supervisor (progress reference)
+  none, none-repeat      no supervisor (progress reference; A/A noise control)
   scalar-<risk>          w_c*p_c + (1-w_c)*p_r > tau over w_c x tau
   independent-<risk>     p_c > tau_c OR p_r > tau_r over tau_c x tau_r
   random                 random risk at a few thresholds (negative control)
@@ -23,7 +23,11 @@ def fmt(x):
 
 
 def grid(risk_model):
-    out = [{"name": "none", "group": "none", "supervisor": "none"}]
+    # none-repeat is an A/A control: CARLA physics is not bit-deterministic across runs
+    # (about 1 in 30 outcomes flipped between identical back-to-back runs), so the
+    # none vs none-repeat difference is the noise floor for every paired comparison.
+    out = [{"name": "none", "group": "none", "supervisor": "none"},
+           {"name": "none-repeat", "group": "none-repeat", "supervisor": "none"}]
     for risk, taus in (("model", TAUS), ("oracle", ORACLE_TAUS)):
         extra = {"risk_model": risk_model} if risk == "model" else {}
         for w in WEIGHTS:

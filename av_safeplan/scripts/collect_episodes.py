@@ -37,7 +37,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
 from av_safeplan.carla.observations import collect_observation  # noqa: E402
-from av_safeplan.experiments.features import FEATURE_NAMES, compute_features  # noqa: E402
+from av_safeplan.experiments.features import FEATURE_NAMES, compute_features, stop_line_index  # noqa: E402
 from av_safeplan.policies.base import VehicleControlCommand  # noqa: E402
 from av_safeplan.safety.events import SafetyEventMonitor  # noqa: E402
 from av_safeplan.safety.supervisor import (  # noqa: E402
@@ -252,6 +252,7 @@ def run_episode(world, carla, ep, args, out_dir, supervisor, risk):
     carla_map = world.get_map()
     actors, monitor = [], None
     lights = list(world.get_actors().filter("traffic.traffic_light*"))
+    stop_index = stop_line_index(lights)
     fam, rng = ep["family"], random.Random(ep["seed"])
     try:
         if fam in LIGHT_FAMILIES:
@@ -315,12 +316,14 @@ def run_episode(world, carla, ep, args, out_dir, supervisor, risk):
         rows, events = [], []
         prev_loc = ego.get_location()
         path_m, arc_best, k_best = 0.0, 0.0, 0
-        t0 = world.get_snapshot().timestamp.elapsed_seconds
         released = False
         collided_at = None
         n_intervene = 0
         for tick in range(args.max_ticks):
-            t = world.get_snapshot().timestamp.elapsed_seconds - t0
+            # Episode time from the tick count, not server elapsed time: the latter is a
+            # large float on a long-running server, and rounding shifted timed events
+            # (red release, lead brake) by a tick between otherwise identical runs.
+            t = tick * args.delta
             if fam in LIGHT_FAMILIES and not released and t >= ep["params"]["red_hold_s"]:
                 ep["location"][0].set_state(carla.TrafficLightState.Green)
                 released = True
@@ -334,7 +337,7 @@ def run_episode(world, carla, ep, args, out_dir, supervisor, risk):
                     actors[1].apply_control(carla.VehicleControl(throttle=0.0, brake=1.0))
                 else:
                     actors[1].apply_control(lead_agent.run_step())
-            feats = compute_features(world, ego, carla_map, lights)
+            feats = compute_features(world, ego, carla_map, lights, stop_index)
             base = VehicleControlCommand.from_carla(agent.run_step())
             signals = risk(feats) if risk is not None else {}
             decision = supervisor.supervise(None, base, signals)
