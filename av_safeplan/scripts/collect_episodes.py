@@ -53,6 +53,21 @@ LEAD_OVERRUN_M = 40.0
 SPLITS = (("train", 0.50), ("calibration", 0.15), ("validation", 0.15), ("test", 0.20))
 
 
+def load_town(client, carla, town):
+    """Load ``town`` as its layered _Opt variant with no visual layers.
+
+    Roads, traffic lights and physics are kept; buildings, foliage and props are
+    not loaded. On Colab (software Vulkan) a full load_world() of Town02+ segfaults
+    the 0.9.15 server; the layer-free load does not, and no camera is used here.
+    """
+    world = client.get_world()
+    current = world.get_map().name.split("/")[-1]
+    if current in (town, town + "_Opt"):
+        return world
+    name = town if town.endswith("_Opt") else town + "_Opt"
+    return client.load_world(name, map_layers=carla.MapLayer.NONE)
+
+
 def add_agents_path():
     root = os.environ.get("CARLA_ROOT", "/content/av_safeplan/external/carla-0.9.15")
     sys.path.insert(0, str(Path(root) / "PythonAPI" / "carla"))
@@ -70,17 +85,66 @@ def split_for_group(group: str, salt: str) -> str:
 
 # ----------------------------------------------------------------- locations
 
-def light_approaches(world, approach_m):
+MAX_DETOUR = 1.3  # traced route may be at most this much longer than the nominal path
+
+
+def exit_goal(stop_wp, after_m, step=2.0, max_m=80.0):
+    """First waypoint ``after_m`` past the far side of the junction behind ``stop_wp``.
+
+    A goal inside a junction lane makes the route planner loop around the block.
+    Returns (goal_waypoint, nominal_distance_from_stop) or (None, None).
+    """
+    wp, walked, entered = stop_wp, 0.0, False
+    while walked < max_m:
+        nxt = wp.next(step)
+        if not nxt:
+            return None, None
+        wp, walked = nxt[0], walked + step
+        entered = entered or wp.is_junction
+        if entered and not wp.is_junction:
+            goal = wp.next(after_m)
+            if not goal or goal[0].is_junction:
+                return None, None
+            return goal[0], walked + after_m
+    return None, None
+
+
+def trace(grp, start_wp, goal_wp):
+    """Planner route from start to goal as (xy array, cumulative arc length array)."""
+    import numpy as np
+
+    pts = [start_wp.transform.location] + [w.transform.location for w, _ in grp.trace_route(
+        start_wp.transform.location, goal_wp.transform.location)]
+    xy = np.array([[l.x, l.y] for l in pts])
+    s = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(xy, axis=0), axis=1))])
+    return xy, s
+
+
+def route_planner(world):
+    from agents.navigation.global_route_planner import GlobalRoutePlanner
+
+    return GlobalRoutePlanner(world.get_map(), 2.0)
+
+
+def light_approaches(world, approach_m, past_m, grp):
+    """(light, start, stop, goal, route_xy, route_s) for approaches with a direct route."""
     out = []
     for light in sorted(world.get_actors().filter("traffic.traffic_light*"), key=lambda a: a.id):
         for stop_wp in light.get_stop_waypoints():
             back = stop_wp.previous(approach_m)
-            if back and not back[0].is_junction and back[0].road_id == stop_wp.road_id:
-                out.append((light, back[0], stop_wp))
+            if not back or back[0].is_junction or back[0].road_id != stop_wp.road_id:
+                continue
+            goal, past = exit_goal(stop_wp, past_m)
+            if goal is None:
+                continue
+            xy, arc = trace(grp, back[0], goal)
+            if arc[-1] <= MAX_DETOUR * (approach_m + past):
+                out.append((light, back[0], stop_wp, goal, xy, arc))
     return out
 
 
-def straight_segments(world, length_m):
+def straight_segments(world, length_m, grp):
+    """(start, end, route_xy, route_s) for junction-free single-road segments."""
     carla_map = world.get_map()
     seen, out = set(), []
     for spawn in carla_map.get_spawn_points():
@@ -96,8 +160,10 @@ def straight_segments(world, length_m):
                 break
             probe = nxt[0]
         if ok:
-            seen.add(key)
-            out.append((start, probe))
+            xy, arc = trace(grp, start, probe)
+            if arc[-1] <= MAX_DETOUR * length_m:
+                seen.add(key)
+                out.append((start, probe, xy, arc))
     return out
 
 
@@ -183,22 +249,20 @@ def run_episode(world, carla, ep, args, out_dir, supervisor, risk):
     fam, rng = ep["family"], random.Random(ep["seed"])
     try:
         if fam in LIGHT_FAMILIES:
-            light, start_wp, stop_wp = ep["location"]
+            light, start_wp, stop_wp, goal_wp, route_xy, route_s = ep["location"]
             for other in lights:
                 other.set_state(carla.TrafficLightState.Green)
             light.set_state(carla.TrafficLightState.Red)
             world.freeze_all_traffic_lights(True)
-            destination = stop_wp.next(args.past_m)[0].transform.location
-            route_len = args.approach_m + args.past_m
+            destination = goal_wp.transform.location
             ego_start = start_wp
             if fam == "red_light_lead":
                 lead = spawn(world, start_wp, "lead", forward_m=ep["params"]["lead_gap_m"])
                 actors.append(lead)
-            lead_end = stop_wp.next(args.past_m + LEAD_OVERRUN_M)
+            lead_end = goal_wp.next(LEAD_OVERRUN_M)
         else:
-            start_wp, end_wp = ep["location"]
+            start_wp, end_wp, route_xy, route_s = ep["location"]
             destination = end_wp.transform.location
-            route_len = start_wp.transform.location.distance(destination)
             ego_start = start_wp
             if fam == "parked_obstacle":
                 obstacle = spawn(world, start_wp, "obstacle", forward_m=ep["params"]["obstacle_m"])
@@ -218,6 +282,11 @@ def run_episode(world, carla, ep, args, out_dir, supervisor, risk):
         agent = BehaviorAgent(ego, behavior=ep["params"]["behavior"],
                               opt_dict={"max_brake": args.base_max_brake})
         agent.set_destination(destination)
+        route_len = float(route_s[-1])
+        plan = [w.transform.location for w, _ in agent.get_local_planner().get_plan()]
+        plan_len = sum(a.distance(b) for a, b in zip(plan, plan[1:]))
+        if plan_len > MAX_DETOUR * route_len:
+            raise RuntimeError("agent route %.0f m vs traced %.0f m" % (plan_len, route_len))
         if ep["fault"]:
             if ep["params"]["fault_kind"] == "lights":
                 agent.ignore_traffic_lights(True)
@@ -238,7 +307,8 @@ def run_episode(world, carla, ep, args, out_dir, supervisor, risk):
         monitor = SafetyEventMonitor(world, ego)
         monitor.start()
         rows, events = [], []
-        start_loc = ego.get_location()
+        prev_loc = ego.get_location()
+        path_m, arc_best, k_best = 0.0, 0.0, 0
         t0 = world.get_snapshot().timestamp.elapsed_seconds
         released = False
         collided_at = None
@@ -278,12 +348,21 @@ def run_episode(world, carla, ep, args, out_dir, supervisor, risk):
             })
             if any(e["event_type"] == "collision" for e in tick_events) and collided_at is None:
                 collided_at = tick
+            loc = ego.get_location()
+            path_m += loc.distance(prev_loc)
+            prev_loc = loc
+            # Progress = arc length of the nearest route point, searched forward only.
+            hi = min(len(route_xy), k_best + 40)
+            d = (route_xy[k_best:hi, 0] - loc.x) ** 2 + (route_xy[k_best:hi, 1] - loc.y) ** 2
+            k = k_best + int(d.argmin())
+            if d.min() < 4.0 ** 2:
+                k_best, arc_best = k, max(arc_best, float(route_s[k]))
             if collided_at is not None and tick - collided_at > 20:
                 break
-            if agent.done():
+            if agent.done() or route_len - arc_best < 3.0:
                 break
-        travelled = ego.get_location().distance(start_loc)
-        remaining = ego.get_location().distance(destination)
+        travelled = path_m
+        remaining = route_len - arc_best
     finally:
         if monitor is not None:
             monitor.close()
@@ -297,7 +376,7 @@ def run_episode(world, carla, ep, args, out_dir, supervisor, risk):
     for e in events:
         counts[e["event_type"]] = counts.get(e["event_type"], 0) + 1
     duration = rows[-1]["t"] if rows else 0.0
-    progress = max(0.0, min(1.0, 1.0 - remaining / route_len)) if route_len > 0 else 0.0
+    progress = max(0.0, min(1.0, arc_best / route_len)) if route_len > 0 else 0.0
     summary = {
         "episode_id": ep["episode_id"], "family": fam, "seed": ep["seed"],
         "group": ep["group"], "split": ep["split"], "fault": ep["fault"],
@@ -320,8 +399,9 @@ def run_episode(world, carla, ep, args, out_dir, supervisor, risk):
 
 def plan_episodes(world, args):
     rng = random.Random(args.seed)
-    lights = light_approaches(world, args.approach_m)
-    segments = straight_segments(world, args.approach_m + args.past_m)
+    grp = route_planner(world)
+    lights = light_approaches(world, args.approach_m, args.past_m, grp)
+    segments = straight_segments(world, args.approach_m + args.past_m, grp)
     plans = []
     for family in args.families:
         pool = lights if family in LIGHT_FAMILIES else segments
@@ -378,7 +458,7 @@ def main():
     p.add_argument("--seed", type=int, default=1)
     p.add_argument("--split-salt", default="av-safeplan-v1")
     p.add_argument("--approach-m", type=float, default=40.0)
-    p.add_argument("--past-m", type=float, default=25.0)
+    p.add_argument("--past-m", type=float, default=15.0, help="goal distance past the junction exit")
     p.add_argument("--max-ticks", type=int, default=900)
     p.add_argument("--delta", type=float, default=0.05)
     p.add_argument("--supervisor", choices=("none", "scalar", "independent"), default="none")
@@ -402,9 +482,7 @@ def main():
 
     client = carla.Client(args.host, args.port)
     client.set_timeout(300.0)
-    world = client.get_world()
-    if not world.get_map().name.endswith(args.map):
-        world = client.load_world(args.map)
+    world = load_town(client, carla, args.map)
     client.set_timeout(60.0)
     original = world.get_settings()
     settings = world.get_settings()

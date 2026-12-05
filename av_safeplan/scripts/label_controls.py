@@ -30,6 +30,21 @@ from av_safeplan.safety.events import SafetyEventMonitor  # noqa: E402
 CASES = ("red_ignore", "red_obey", "green_ignore", "car_ignore", "car_obey")
 
 
+def load_town(client, carla, town):
+    """Load ``town`` as its layered _Opt variant with no visual layers.
+
+    Roads, traffic lights and physics are kept; buildings, foliage and props are
+    not loaded. On Colab (software Vulkan) a full load_world() of Town02+ segfaults
+    the 0.9.15 server; the layer-free load does not, and no camera is used here.
+    """
+    world = client.get_world()
+    current = world.get_map().name.split("/")[-1]
+    if current in (town, town + "_Opt"):
+        return world
+    name = town if town.endswith("_Opt") else town + "_Opt"
+    return client.load_world(name, map_layers=carla.MapLayer.NONE)
+
+
 def add_agents_path():
     root = os.environ.get("CARLA_ROOT", "/content/av_safeplan/external/carla-0.9.15")
     path = Path(root) / "PythonAPI" / "carla"
@@ -200,9 +215,7 @@ def main():
 
     client = carla.Client(args.host, args.port)
     client.set_timeout(300.0)
-    world = client.get_world()
-    if not world.get_map().name.endswith(args.map):
-        world = client.load_world(args.map)
+    world = load_town(client, carla, args.map)
     client.set_timeout(60.0)
     settings = world.get_settings()
     original = world.get_settings()
