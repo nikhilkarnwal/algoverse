@@ -25,7 +25,7 @@ import numpy as np
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
-from av_safeplan.experiments.features import FEATURE_NAMES  # noqa: E402
+from av_safeplan.experiments.features import FEATURE_NAMES, with_derived  # noqa: E402
 from av_safeplan.training.calibration import PlattCalibrator, calibration_report  # noqa: E402
 from av_safeplan.experiments.risk_model import export_hazard, score_hazard  # noqa: E402
 
@@ -54,7 +54,8 @@ def load_runs(run_dirs, horizon_s):
                 t = r["t"]
                 if any_first is not None and t >= any_first:
                     break
-                x = [r["features"][k] for k in FEATURE_NAMES]
+                feats = with_derived(r["features"])  # same derivation as the online path
+                x = [feats[k] for k in FEATURE_NAMES]
                 y, m = [], []
                 for event in HAZARDS.values():
                     te = first_event[event]
@@ -119,6 +120,9 @@ def main():
             return d["Y"][k, j], p
 
         yc, pc = predict("calibration")
+        if len(np.unique(yc)) < 2:
+            raise SystemExit("calibration split has one class for %s (%d positives of %d); collect more"
+                             % (event, int(yc.sum()), len(yc)))
         calibrator = PlattCalibrator().fit(yc, pc)
         hazard_report = {}
         splits = ["train", "calibration", "validation"] + (["test"] if args.report_test else [])

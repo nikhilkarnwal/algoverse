@@ -184,23 +184,29 @@ def spawn(world, waypoint, role, blueprint_id="vehicle.tesla.model3", forward_m=
 class KinematicOracle:
     """Upper-bound risk from privileged kinematics (a control, not a learned model).
 
-    Collision risk rises as time-to-collision to the lead drops below ``ttc_s``;
-    red-light risk rises as the deceleration needed to stop at a red line exceeds
-    ``comfort_decel``.
+    Collision risk rises as time-to-collision to the lead drops below ``ttc_s`` and
+    is 1 inside ``hold_m`` of the lead; red-light risk rises as the deceleration
+    needed to stop at a red/amber line exceeds ``comfort_decel`` and is 1 inside
+    ``hold_m`` of that line. The hold zones are speed-independent so a supervisor
+    keeps a stopped car stopped; otherwise braking releases as soon as risk drops
+    and a faulty base policy creeps through (observed in the smoke test).
     """
 
-    def __init__(self, ttc_s=3.0, comfort_decel=3.0):
-        self.ttc_s, self.comfort_decel = ttc_s, comfort_decel
+    def __init__(self, ttc_s=3.0, comfort_decel=3.0, hold_m=2.0):
+        self.ttc_s, self.comfort_decel, self.hold_m = ttc_s, comfort_decel, hold_m
 
     def __call__(self, f):
         p_c = 0.0
-        if f["lead_present"] and f["lead_ttc"] < 99:
-            p_c = max(0.0, min(1.0, 1.0 - f["lead_ttc"] / self.ttc_s))
-        if f["lead_present"] and f["lead_gap"] < 2.0 and f["ego_speed"] > 0.5:
-            p_c = 1.0
+        if f["lead_present"]:
+            if f["lead_ttc"] < 99:
+                p_c = max(0.0, min(1.0, 1.0 - f["lead_ttc"] / self.ttc_s))
+            if f["lead_gap"] < self.hold_m:
+                p_c = 1.0
         p_r = 0.0
-        if f["light_present"] and (f["light_red"] or f["light_yellow"]) and f["ego_speed"] > 0.5:
+        if f["light_present"] and (f["light_red"] or f["light_yellow"]):
             p_r = max(0.0, min(1.0, f["required_decel"] / (2.0 * self.comfort_decel)))
+            if f["stop_dist"] < self.hold_m:
+                p_r = 1.0
         return {"p_collision": p_c, "p_red_light": p_r}
 
 

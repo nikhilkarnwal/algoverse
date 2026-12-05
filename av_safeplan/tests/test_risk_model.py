@@ -46,3 +46,13 @@ class RiskModelParityTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DerivedFeatureTest(unittest.TestCase):
+    def test_required_decel_spikes_at_line_and_is_zero_when_stopped(self):
+        from av_safeplan.experiments.features import required_decel
+
+        self.assertGreater(required_decel(3.0, 0.3, 1.0), 10.0)   # moving at the line: not safe
+        self.assertEqual(required_decel(0.0, 0.3, 1.0), 0.0)       # stopped at the line
+        self.assertEqual(required_decel(8.0, 20.0, 0.0), 0.0)      # no light ahead
+        self.assertAlmostEqual(required_decel(8.0, 16.0, 1.0), 2.0)

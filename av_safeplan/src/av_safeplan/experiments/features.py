@@ -35,6 +35,25 @@ FEATURE_NAMES = (
 )
 
 
+def required_decel(speed: float, stop_dist: float, light_present: float) -> float:
+    """Constant deceleration needed to stop at the line: v^2 / (2 d), capped at 50 m/s^2.
+
+    The distance is floored at 0.1 m so a car still moving at the line reads as
+    near-maximal (not zero) required deceleration. Training recomputes this from
+    the logged speed and distance with this same function.
+    """
+    if not light_present:
+        return 0.0
+    return min(speed * speed / (2.0 * max(stop_dist, 0.1)), 50.0)
+
+
+def with_derived(row: Dict[str, float]) -> Dict[str, float]:
+    """Return a copy of a logged feature row with derived features recomputed."""
+    out = dict(row)
+    out["required_decel"] = required_decel(row["ego_speed"], row["stop_dist"], row["light_present"])
+    return out
+
+
 def _forward(transform):
     yaw = math.radians(transform.rotation.yaw)
     return math.cos(yaw), math.sin(yaw)
@@ -97,7 +116,6 @@ def compute_features(world: Any, ego: Any, carla_map: Any, lights: Any) -> Dict[
     yellow = 1.0 if state == carla.TrafficLightState.Yellow else 0.0
     green = 1.0 if state == carla.TrafficLightState.Green else 0.0
     time_to_stop = stop_dist / ego_speed if light_present and ego_speed > 0.1 else NO_TTC
-    required_decel = (ego_speed ** 2) / (2.0 * stop_dist) if light_present and stop_dist > 0.5 else 0.0
 
     return {
         "ego_speed": ego_speed,
@@ -113,5 +131,5 @@ def compute_features(world: Any, ego: Any, carla_map: Any, lights: Any) -> Dict[
         "light_green": green,
         "stop_dist": stop_dist,
         "time_to_stop_line": min(time_to_stop, NO_TTC),
-        "required_decel": min(required_decel, 50.0),
+        "required_decel": required_decel(ego_speed, stop_dist, light_present),
     }
