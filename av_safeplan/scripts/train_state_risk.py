@@ -27,6 +27,7 @@ sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
 from av_safeplan.experiments.features import FEATURE_NAMES  # noqa: E402
 from av_safeplan.training.calibration import PlattCalibrator, calibration_report  # noqa: E402
+from av_safeplan.experiments.risk_model import export_hazard, score_hazard  # noqa: E402
 
 HAZARDS = {"p_collision": "collision", "p_red_light": "red_light_violation"}
 
@@ -131,14 +132,14 @@ def main():
                 "calibrated": metrics(ys, calibrator.transform(ps)),
             }
         report["hazards"][key] = hazard_report
-        spec["hazards"][key] = {
-            "features": list(FEATURE_NAMES), "coef": model.coef_[0].tolist(),
-            "intercept": float(model.intercept_[0]), "mean": mean.tolist(), "std": std.tolist(),
-            "calibration": calibrator.to_dict(),
-        }
-        uncal = dict(spec["hazards"][key])
-        uncal.pop("calibration")
-        spec.setdefault("uncalibrated", {})[key] = uncal
+        spec["hazards"][key] = export_hazard(
+            FEATURE_NAMES, model.coef_[0], model.intercept_[0], mean, std, calibrator)
+        spec.setdefault("uncalibrated", {})[key] = export_hazard(
+            FEATURE_NAMES, model.coef_[0], model.intercept_[0], mean, std)
+        # The exported spec must reproduce the probabilities reported above.
+        yv, pv = predict("calibration")
+        Xc = data["calibration"]["X"][data["calibration"]["M"][:, j] > 0]
+        assert np.allclose(score_hazard(spec["hazards"][key], Xc), calibrator.transform(pv), atol=1e-9)
 
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "risk_model.json").write_text(json.dumps(

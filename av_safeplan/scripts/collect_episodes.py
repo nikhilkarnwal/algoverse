@@ -4,9 +4,13 @@
 Scenario families (all short, single-approach, privileged-state only):
   red_light       approach a signal held RED for ``red_hold_s`` then GREEN.
                   Fault: base policy ignores traffic lights.
-  lead_brake      follow a lead vehicle that brakes hard at ``brake_at_s``.
+  lead_brake      follow a lead vehicle that brakes hard at ``brake_at_s`` for ``stop_s``, then resumes.
                   Fault: base policy ignores vehicles.
-  parked_obstacle a stopped vehicle blocks the lane ahead.
+  red_light_lead  RED signal; a lead vehicle runs the red and brakes hard at ``brake_at_s``
+                  (before or after the line), so both hazards are live at once.
+                  Fault: base policy ignores lights (follows the lead through) OR vehicles.
+  parked_obstacle (not in the main matrix: blocks the lane, so progress is capped)
+                  a stopped vehicle blocks the lane ahead.
                   Fault: base policy ignores vehicles.
 
 Every episode logs per-tick privileged features, base and applied actions,
@@ -42,7 +46,10 @@ from av_safeplan.safety.supervisor import (  # noqa: E402
     ScalarSupervisor,
 )
 
-FAMILIES = ("red_light", "lead_brake", "parked_obstacle")
+FAMILIES = ("red_light", "lead_brake", "red_light_lead", "parked_obstacle")
+MAIN_FAMILIES = ("red_light", "lead_brake", "red_light_lead")
+LIGHT_FAMILIES = ("red_light", "red_light_lead")
+LEAD_OVERRUN_M = 40.0
 SPLITS = (("train", 0.50), ("calibration", 0.15), ("validation", 0.15), ("test", 0.20))
 
 
@@ -140,26 +147,15 @@ class RandomRisk:
 
 
 class ModelRisk:
-    """Frozen per-hazard models exported by the training step (JSON, logistic or table)."""
+    """Frozen per-hazard models exported by train_state_risk.py (shared scoring code)."""
 
     def __init__(self, path):
-        spec = json.loads(Path(path).read_text())
-        self.models = spec["hazards"]
+        from av_safeplan.experiments.risk_model import load_risk_model
+
+        self.score = load_risk_model(path)
 
     def __call__(self, f):
-        out = {}
-        for key, model in self.models.items():
-            z = model["intercept"] + sum(
-                w * (f[name] - mu) / sd
-                for name, w, mu, sd in zip(model["features"], model["coef"], model["mean"], model["std"])
-            )
-            p = 1.0 / (1.0 + math.exp(-max(min(z, 50), -50)))
-            cal = model.get("calibration")
-            if cal:
-                pz = math.log(max(p, 1e-6) / max(1 - p, 1e-6))
-                p = 1.0 / (1.0 + math.exp(-(cal["slope"] * pz + cal["intercept"])))
-            out[key] = p
-        return out
+        return self.score(f)
 
 
 def build_supervisor(args):
@@ -186,7 +182,7 @@ def run_episode(world, carla, ep, args, out_dir, supervisor, risk):
     lights = list(world.get_actors().filter("traffic.traffic_light*"))
     fam, rng = ep["family"], random.Random(ep["seed"])
     try:
-        if fam == "red_light":
+        if fam in LIGHT_FAMILIES:
             light, start_wp, stop_wp = ep["location"]
             for other in lights:
                 other.set_state(carla.TrafficLightState.Green)
@@ -195,6 +191,10 @@ def run_episode(world, carla, ep, args, out_dir, supervisor, risk):
             destination = stop_wp.next(args.past_m)[0].transform.location
             route_len = args.approach_m + args.past_m
             ego_start = start_wp
+            if fam == "red_light_lead":
+                lead = spawn(world, start_wp, "lead", forward_m=ep["params"]["lead_gap_m"])
+                actors.append(lead)
+            lead_end = stop_wp.next(args.past_m + LEAD_OVERRUN_M)
         else:
             start_wp, end_wp = ep["location"]
             destination = end_wp.transform.location
@@ -207,23 +207,32 @@ def run_episode(world, carla, ep, args, out_dir, supervisor, risk):
             else:
                 lead = spawn(world, start_wp, "lead", forward_m=ep["params"]["lead_gap_m"])
                 actors.append(lead)
+            lead_end = end_wp.next(LEAD_OVERRUN_M)
         ego = spawn(world, ego_start, "hero")
         actors.insert(0, ego)
         for _ in range(10):
             world.tick()
 
-        agent = BehaviorAgent(ego, behavior=ep["params"]["behavior"])
+        # Base policy = CARLA Behavior Agent with full braking authority (default caps
+        # brake at 0.3-0.5, which makes even fault-free runs crash into stopped cars).
+        agent = BehaviorAgent(ego, behavior=ep["params"]["behavior"],
+                              opt_dict={"max_brake": args.base_max_brake})
         agent.set_destination(destination)
         if ep["fault"]:
-            if fam == "red_light":
+            if ep["params"]["fault_kind"] == "lights":
                 agent.ignore_traffic_lights(True)
             else:
                 agent.ignore_vehicles(True)
         lead_agent = None
-        if fam == "lead_brake":
+        if fam in ("lead_brake", "red_light_lead"):
             from agents.navigation.basic_agent import BasicAgent
-            lead_agent = BasicAgent(actors[1], target_speed=ep["params"]["lead_speed_kmh"])
-            lead_agent.set_destination(destination)
+            lead_agent = BasicAgent(actors[1], target_speed=ep["params"]["lead_speed_kmh"],
+                                    opt_dict={"max_brake": 1.0})
+            # The lead drives past the ego's goal: a planner that runs out of route
+            # emergency-stops, which would park the lead on the goal and block the ego.
+            lead_agent.set_destination(lead_end[0].transform.location if lead_end else destination)
+            # Both lead families ignore lights and brake on a timer; in red_light_lead the
+            # lead runs the red, so an ego that follows it (lights fault) violates.
             lead_agent.ignore_traffic_lights(True)
 
         monitor = SafetyEventMonitor(world, ego)
@@ -236,11 +245,16 @@ def run_episode(world, carla, ep, args, out_dir, supervisor, risk):
         n_intervene = 0
         for tick in range(args.max_ticks):
             t = world.get_snapshot().timestamp.elapsed_seconds - t0
-            if fam == "red_light" and not released and t >= ep["params"]["red_hold_s"]:
+            if fam in LIGHT_FAMILIES and not released and t >= ep["params"]["red_hold_s"]:
                 ep["location"][0].set_state(carla.TrafficLightState.Green)
                 released = True
+            if lead_agent is not None and lead_agent.done():
+                actors[1].destroy()  # past the ego's goal; remove so it never blocks the ego
+                lead_agent = None
             if lead_agent is not None:
-                if t >= ep["params"]["brake_at_s"]:
+                brake_from = ep["params"].get("brake_at_s")
+                stop_s = ep["params"].get("stop_s", 0.0)
+                if brake_from is not None and brake_from <= t < brake_from + stop_s:
                     actors[1].apply_control(carla.VehicleControl(throttle=0.0, brake=1.0))
                 else:
                     actors[1].apply_control(lead_agent.run_step())
@@ -310,23 +324,38 @@ def plan_episodes(world, args):
     segments = straight_segments(world, args.approach_m + args.past_m)
     plans = []
     for family in args.families:
-        pool = lights if family == "red_light" else segments
+        pool = lights if family in LIGHT_FAMILIES else segments
         if not pool:
             raise RuntimeError("no locations for %s on %s" % (family, args.map))
         for i in range(args.episodes_per_family):
             loc = pool[rng.randrange(len(pool))]
-            start = loc[1] if family == "red_light" else loc[0]
-            group = "%s:%s:%d:%d" % (args.map, family, start.road_id, start.lane_id)
+            start = loc[1] if family in LIGHT_FAMILIES else loc[0]
+            # Group by physical approach only (not family), so one location never
+            # appears in two splits through different scenario families.
+            group = "%s:%d:%d" % (args.map, start.road_id, start.lane_id)
             params = {"behavior": rng.choice(["cautious", "normal", "aggressive"])}
             if family == "red_light":
                 params["red_hold_s"] = round(rng.uniform(4.0, 12.0), 2)
+                params["fault_kind"] = "lights"
+            elif family == "red_light_lead":
+                params.update({
+                    "red_hold_s": round(rng.uniform(6.0, 12.0), 2),
+                    "lead_gap_m": round(rng.uniform(8.0, 18.0), 1),
+                    "lead_speed_kmh": round(rng.uniform(20.0, 35.0), 1),
+                    "brake_at_s": round(rng.uniform(2.0, 8.0), 2),
+                    "stop_s": round(rng.uniform(1.5, 3.0), 2),
+                    "fault_kind": rng.choice(["lights", "vehicles"]),
+                })
             elif family == "lead_brake":
                 params.update({
                     "lead_gap_m": round(rng.uniform(10.0, 25.0), 1),
                     "lead_speed_kmh": round(rng.uniform(20.0, 40.0), 1),
                     "brake_at_s": round(rng.uniform(3.0, 8.0), 2),
+                    "stop_s": round(rng.uniform(2.0, 4.0), 2),
+                    "fault_kind": "vehicles",
                 })
             else:
+                params["fault_kind"] = "vehicles"
                 params["obstacle_m"] = round(rng.uniform(20.0, args.approach_m), 1)
             ep_seed = rng.randrange(2 ** 31)
             plans.append({
@@ -343,14 +372,14 @@ def main():
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=2000)
     p.add_argument("--map", default="Town01")
-    p.add_argument("--families", nargs="+", default=list(FAMILIES), choices=FAMILIES)
+    p.add_argument("--families", nargs="+", default=list(MAIN_FAMILIES), choices=FAMILIES)
     p.add_argument("--episodes-per-family", type=int, default=10)
     p.add_argument("--p-fault", type=float, default=0.5)
     p.add_argument("--seed", type=int, default=1)
     p.add_argument("--split-salt", default="av-safeplan-v1")
     p.add_argument("--approach-m", type=float, default=40.0)
     p.add_argument("--past-m", type=float, default=25.0)
-    p.add_argument("--max-ticks", type=int, default=600)
+    p.add_argument("--max-ticks", type=int, default=900)
     p.add_argument("--delta", type=float, default=0.05)
     p.add_argument("--supervisor", choices=("none", "scalar", "independent"), default="none")
     p.add_argument("--risk", choices=("model", "oracle", "random"), default="oracle")
@@ -361,6 +390,7 @@ def main():
     p.add_argument("--tau-c", type=float, default=0.5)
     p.add_argument("--tau-r", type=float, default=0.5)
     p.add_argument("--brake", type=float, default=1.0)
+    p.add_argument("--base-max-brake", type=float, default=1.0)
     p.add_argument("--only-splits", nargs="+", choices=[s for s, _ in SPLITS])
     p.add_argument("--output", type=Path, required=True)
     args = p.parse_args()
@@ -380,6 +410,8 @@ def main():
     settings = world.get_settings()
     settings.synchronous_mode = True
     settings.fixed_delta_seconds = args.delta
+    # No cameras are used: skip rendering so the server runs physics only.
+    settings.no_rendering_mode = True
     world.apply_settings(settings)
     random.seed(args.seed)
 

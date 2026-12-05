@@ -208,6 +208,8 @@ def main():
     original = world.get_settings()
     settings.synchronous_mode = True
     settings.fixed_delta_seconds = args.delta
+    # No cameras are used: skip rendering so the server runs physics only.
+    settings.no_rendering_mode = True
     world.apply_settings(settings)
     results = []
     try:
