@@ -52,6 +52,8 @@ def main():
     ap.add_argument("roots", nargs="+", type=Path)
     ap.add_argument("--progress-slack", type=float, default=0.03)
     ap.add_argument("--objective", choices=("worst_hazard", "any_hazard"), default="worst_hazard")
+    ap.add_argument("--max-intervention", type=float,
+                    help="also require intervention rate <= this (budget-matched comparison)")
     ap.add_argument("--output", type=Path, required=True)
     args = ap.parse_args()
 
@@ -74,15 +76,18 @@ def main():
     for group, rows in curves.items():
         if group.startswith("none"):
             continue
-        eligible = [r for r in rows if r["eligible"]]
+        eligible = [r for r in rows if r["eligible"] and (
+            args.max_intervention is None or r["intervention_rate"] <= args.max_intervention)]
         if not eligible:
             chosen[group] = None
             continue
         best = min(eligible, key=lambda r: (r[args.objective], r["any_hazard"], r["intervention_rate"]))
         chosen[group] = best
     report = {
-        "rule": "min %s subject to progress >= none - %.3f; ties: any_hazard, intervention" % (
-            args.objective, args.progress_slack),
+        "rule": "min %s subject to progress >= none - %.3f%s; ties: any_hazard, intervention" % (
+            args.objective, args.progress_slack,
+            "" if args.max_intervention is None else " and intervention <= %.3f" % args.max_intervention),
+        "tag": "" if args.max_intervention is None else "budget%s" % ("%g" % args.max_intervention),
         "n_paired_episodes": len(ids), "reference_none": ref, "progress_floor": floor,
         "chosen": chosen, "curves": curves,
     }
