@@ -37,6 +37,50 @@ def setup():
     })
 
 
+def frontier(xs, ys):
+    """Lower envelope: best (lowest) y reachable at cost <= x."""
+    pts = sorted(zip(xs, ys))
+    fx, fy, best = [], [], float("inf")
+    for x, y in pts:
+        if y < best:
+            best = y
+            fx.append(x)
+            fy.append(y)
+    return fx, fy
+
+
+def safety_cost(sel, out, risk):
+    """Hazard rate vs intervention rate (fraction of ticks braking), with frontiers."""
+    panels = (("collision", "collision rate"), ("red_light_violation", "red-light violation rate"),
+              ("worst_hazard", "worst-hazard rate"))
+    fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.6), sharex=True, sharey=True)
+    ref = sel["reference_none"]
+    for ax, (key, title) in zip(axes, panels):
+        for group, rows in sel["curves"].items():
+            kind = group.split("-")[0]
+            if kind == "none" or (kind != "random" and not group.endswith("-" + risk)):
+                continue
+            color, marker, label = STYLE[kind]
+            xs = [r["intervention_rate"] for r in rows]
+            ys = [r[key] for r in rows]
+            ax.scatter(xs, ys, s=12, marker=marker, color=color, linewidths=1.0 if marker == "x" else 0,
+                       alpha=0.45, zorder=3)
+            fx, fy = frontier(xs, ys)
+            ax.step(fx, fy, where="post", color=color, linewidth=2, label=label, zorder=4)
+        ax.scatter([0.0], [ref[key]], s=40, marker="D", color=TEXT, label="no supervisor", zorder=5)
+        ax.set_title(title, fontsize=9, color=TEXT)
+        ax.set_xlabel("fraction of ticks braking")
+        ax.set_ylim(bottom=0)
+        ax.set_xlim(left=-0.005, right=0.2)
+    axes[0].set_ylabel("rate per episode")
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.04))
+    fig.tight_layout(rect=(0, 0.08, 1, 1))
+    for ext in ("pdf", "png"):
+        fig.savefig(out / ("safety_cost_%s.%s" % (risk, ext)), dpi=200, bbox_inches="tight")
+    plt.close(fig)
+
+
 def safety_progress(sel, out, risk):
     panels = (("collision", "collision rate"), ("red_light_violation", "red-light violation rate"),
               ("worst_hazard", "worst-hazard rate"))
@@ -62,8 +106,6 @@ def safety_progress(sel, out, risk):
     axes[0].set_ylabel("rate per episode")
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.06))
-    fig.text(0.99, 0.01, "dashed: progress floor; ringed: chosen on validation; n=%d paired episodes"
-             % sel["n_paired_episodes"], ha="right", fontsize=7, color=TEXT2)
     fig.tight_layout(rect=(0, 0.08, 1, 1))
     for ext in ("pdf", "png"):
         fig.savefig(out / ("safety_progress_%s.%s" % (risk, ext)), dpi=200, bbox_inches="tight")
@@ -105,7 +147,9 @@ def main():
     setup()
     args.output.mkdir(parents=True, exist_ok=True)
     if args.selection:
-        safety_progress(json.loads(args.selection.read_text()), args.output, args.risk)
+        sel = json.loads(args.selection.read_text())
+        safety_progress(sel, args.output, args.risk)
+        safety_cost(sel, args.output, args.risk)
     if args.train_report:
         reliability(json.loads(args.train_report.read_text()), args.output, args.split)
 
