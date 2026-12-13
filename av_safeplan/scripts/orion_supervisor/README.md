@@ -77,6 +77,20 @@ PYTHONPATH=src scripts/orion_supervisor/replay_orion_features.py --xodr Town12.x
 which prints the largest per-feature difference and exits non-zero if a lead or speed feature
 differs by more than 1e-3.
 
+Score replayed episodes with a frozen risk model:
+
+```
+PYTHONPATH=src scripts/orion_supervisor/analyze_replay.py OUT models_v1/risk_model.json REPORT_DIR
+```
+
+It labels each tick with "vehicle contact within the model's horizon" (ticks after the first
+contact of any kind dropped, the last horizon of contact-free episodes dropped) and writes
+`report.json` and `per_episode.csv`: AUROC of p_collision with episode and route bootstrap
+intervals, speed and TTC baselines, a within-episode shuffle control, event recall and firing
+rate at the frozen operating points and at matched firing budgets, a speed-only trigger at the
+same budgets, and the model's firings shifted in time inside each episode as a timing control.
+Light state is not logged, so the red-light half cannot be tested on these episodes.
+
 ## Analysis
 
 - `analyze_pilot.py`: checks and summaries for a set of closed-loop runs (hook integrity,
