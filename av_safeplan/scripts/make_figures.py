@@ -113,26 +113,32 @@ def safety_progress(sel, out, risk):
 
 
 def reliability(rep, out, split):
-    names = {"p_collision": "collision", "p_red_light": "red light"}
-    fig, axes = plt.subplots(1, 2, figsize=(5.6, 2.7), sharey=True)
+    # Include at width=4.9in so fonts print at their set size. One shared
+    # legend above the panels; ECE before/after goes in each panel title, so nothing
+    # sits on top of the curves. Counts of positives belong in the paper caption.
+    names = {"p_collision": "Collision", "p_red_light": "Red light"}
+    fig, axes = plt.subplots(1, 2, figsize=(4.9, 2.75), sharey=True)
+    handles = None
     for ax, (key, title) in zip(axes, names.items()):
         d = rep["hazards"][key][split]
         for kind, color, marker, label in (("raw", "#9c9c9c", "o", "raw"),
                                            ("calibrated", "#257de0", "s", "Platt-calibrated")):
             bins = [b for b in d[kind]["reliability"] if b.get("count")]
             ax.plot([b["mean_probability"] for b in bins], [b["observed_frequency"] for b in bins],
-                    marker=marker, markersize=4, linewidth=2, color=color,
-                    label="%s (ECE %.3f)" % (label, d[kind]["ece"]))
-        ax.plot([0, 1], [0, 1], color=TEXT2, linestyle="--", linewidth=1)
-        ax.set_title("%s (%s, %d of %d ticks positive)" % (title, split, d["positives"], d["n"]), fontsize=9, color=TEXT)
+                    marker=marker, markersize=3.5, linewidth=1.8, color=color, label=label)
+        ax.plot([0, 1], [0, 1], color=TEXT2, linestyle="--", linewidth=1, label="perfect calibration")
+        ax.set_title("%s (ECE %.3f \u2192 %.3f)" % (title, d["raw"]["ece"], d["calibrated"]["ece"]),
+                     fontsize=9, color=TEXT)
         ax.set_xlabel("mean predicted probability")
         ax.set_xlim(0, 1)
         ax.set_ylim(0, 1)
-        ax.legend(loc="upper left", fontsize=7)
+        ax.set_aspect("equal")
+        handles = ax.get_legend_handles_labels()
     axes[0].set_ylabel("observed frequency")
-    fig.tight_layout()
+    fig.legend(*handles, loc="upper center", ncol=3, fontsize=8, bbox_to_anchor=(0.5, 1.02))
+    fig.tight_layout(rect=(0, 0, 1, 0.9), w_pad=1.0)
     for ext in ("pdf", "png"):
-        fig.savefig(out / ("reliability_%s.%s" % (split, ext)), dpi=200, bbox_inches="tight")
+        fig.savefig(out / ("reliability_%s.%s" % (split, ext)), dpi=200, bbox_inches="tight", pad_inches=0.02)
     plt.close(fig)
 
 
