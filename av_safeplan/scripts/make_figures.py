@@ -122,7 +122,7 @@ def reliability(rep, out, split):
     for ax, (key, title) in zip(axes, names.items()):
         d = rep["hazards"][key][split]
         for kind, color, marker, label in (("raw", "#9c9c9c", "o", "raw"),
-                                           ("calibrated", "#257de0", "s", "Platt-calibrated")):
+                                           ("calibrated", TEXT, "s", "Platt-calibrated")):
             bins = [b for b in d[kind]["reliability"] if b.get("count")]
             ax.plot([b["mean_probability"] for b in bins], [b["observed_frequency"] for b in bins],
                     marker=marker, markersize=3.5, linewidth=1.8, color=color, label=label)

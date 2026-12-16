@@ -101,16 +101,16 @@ def plot(data, R, out):
         neg = ~(yc | yr)
         ax.hexbin(np.log10(np.clip(pc[neg], lo, 1)), np.log10(np.clip(pr[neg], lo, 1)), gridsize=55,
                   bins="log", cmap="Greys", mincnt=1, linewidths=0)
-        ax.scatter(np.log10(np.clip(pc[yc], lo, 1)), np.log10(np.clip(pr[yc], lo, 1)), s=3, color="#f47230",
+        ax.scatter(np.log10(np.clip(pc[yc], lo, 1)), np.log10(np.clip(pr[yc], lo, 1)), s=3, color="#b3261e",
                    alpha=0.5, linewidths=0, label="collision within 2 s")
-        ax.scatter(np.log10(np.clip(pc[yr], lo, 1)), np.log10(np.clip(pr[yr], lo, 1)), s=3, color="#257de0",
+        ax.scatter(np.log10(np.clip(pc[yr], lo, 1)), np.log10(np.clip(pr[yr], lo, 1)), s=3, color="#7a3cc8",
                    alpha=0.5, linewidths=0, label="red-light violation within 2 s")
         xs = np.logspace(np.log10(lo), 0, 400)
         ys = (r["tau"] - r["w_c"] * xs) / r["w_r"]
         ok = ys > lo
-        ax.plot(np.log10(xs[ok]), np.log10(ys[ok]), color="#1a1a1a", lw=1.6, label="scalar boundary")
-        ax.plot([np.log10(r["tau_c"])] * 2, [np.log10(lo), np.log10(r["tau_r"])], color="#7a3cc8", lw=1.6, ls="--")
-        ax.plot([np.log10(lo), np.log10(r["tau_c"])], [np.log10(r["tau_r"])] * 2, color="#7a3cc8", lw=1.6, ls="--",
+        ax.plot(np.log10(xs[ok]), np.log10(ys[ok]), color="#257de0", lw=1.6, label="scalar boundary")
+        ax.plot([np.log10(r["tau_c"])] * 2, [np.log10(lo), np.log10(r["tau_r"])], color="#f47230", lw=1.6, ls="--")
+        ax.plot([np.log10(lo), np.log10(r["tau_c"])], [np.log10(r["tau_r"])] * 2, color="#f47230", lw=1.6, ls="--",
                 label="independent boundary")
         ax.set_xlim(np.log10(lo), 0); ax.set_ylim(np.log10(lo), 0)
         ax.set_xlabel("p_collision (log10)"); ax.set_ylabel("p_red_light (log10)")
