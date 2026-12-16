@@ -1,0 +1,22 @@
+name: av_safeplan unit tests
+
+on:
+  push:
+    paths: ["av_safeplan/**", ".github/workflows/av_safeplan_tests.yml"]
+  pull_request:
+    paths: ["av_safeplan/**", ".github/workflows/av_safeplan_tests.yml"]
+
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    defaults:
+      run:
+        working-directory: av_safeplan
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.8"  # CARLA 0.9.15 client needs 3.8
+      - run: pip install numpy scikit-learn
+      # Unit tests only: no CARLA server, no GPU.
+      - run: PYTHONPATH=src python -m unittest discover -s tests -v
